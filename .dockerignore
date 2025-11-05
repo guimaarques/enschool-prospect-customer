@@ -1,0 +1,14 @@
+# Ignorar arquivos e pastas do Git
+.git
+.gitignore
+
+# Ignorar arquivos de ambiente virtual do Python
+venv
+*.pyc
+
+# Ignorar caches do Docker e do Python
+__pycache__/
+.pytest_cache
+
+# Ignorar a pasta de dados gerada pelo volume
+data/

@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+  api:
+    # Build the image from the Dockerfile in the current directory
+    build: .
+    container_name: my-api
+    # Mapeia a porta 80 do host para a porta 8000 do container (onde o FastAPI está rodando).
+    ports:
+      - "80:8000"
+    # Mapeia o diretório 'data' local para o diretório '/app/database' no container.
+    volumes:
+      - ./data:/app/database
+    networks:
+      - mailnet
+
+  mailhog:
+    image: mailhog/mailhog
+    container_name: mailhog
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+    networks:
+      - mailnet
+
+networks:
+  mailnet:
+    driver: bridge
